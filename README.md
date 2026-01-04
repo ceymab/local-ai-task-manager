@@ -1,27 +1,80 @@
-# AiFinanceTracker
+# AI-Powered Task Manager (Local & Private)
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 16.1.5.
+A modern, beautiful task manager with built-in AI that runs **completely on your computer**.  
+No internet needed · No costs · 100% private · Powered by real AI (Llama 3)
 
-## Development server
+---
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+## Features
+- Add tasks with deadlines
+- See all tasks in a clean, color-coded list
+  - **Red** → Due today or overdue
+  - **Orange** → Due in 1–3 days
+  - **Green** → Due later
+- Ask AI anything: "What should I do first?", "Prioritize my tasks", "Summarize my week"
+- AI gives smart, personalized answers using your real tasks
+- Everything stays on your PC
 
-## Code scaffolding
+---
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+## Tools & Packages Used
 
-## Build
+### Tech Stack & Frameworks
+- **Frontend**: Angular (modern web app framework)
+- **Backend**: FastAPI (fast, lightweight Python server)
+- **AI Framework**: AutoGen (Microsoft's multi-agent system – stable & simple)
+- **AI Model**: Llama 3 (powerful open-source LLM)
+- **AI Runner**: Ollama (runs Llama 3 locally on your PC)
+- **Database**: MongoDB (stores your tasks permanently)
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+### Python Packages (Backend)
+- fastapi==0.115.0
+- uvicorn==0.32.0
+- pyautogen==0.2.35
+- pymongo==4.10.1
+- python-dotenv==1.0.1
 
-## Running unit tests
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+### Frontend Packages
+- Angular CLI
+- Bootstrap 5 (for beautiful design)
+- Node.js (runtime)
 
-## Running end-to-end tests
+---
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+## How to Run the Project (Step-by-Step)
 
-## Further help
+### 1. Install Required Tools (One-Time)
+1. **Node.js** → [https://nodejs.org](https://nodejs.org) (LTS version)  
+2. **Python** (3.10–3.12 recommended) → [https://python.org](https://python.org)  
+3. **Angular CLI**
+```powershell
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+npm install -g @angular/cli
+Ollama → https://ollama.com/download
+MongoDB Compass (optional, to view data) → https://www.mongodb.com/try/download/compass
+
+# Create project folders
+mkdir D:\AI-Task-Manager
+cd D:\AI-Task-Manager
+mkdir backend frontend
+
+
+cd backend
+python -m venv venv
+venv\Scripts\Activate.ps1
+pip install fastapi uvicorn pyautogen pymongo python-dotenv
+
+
+cd ..\frontend
+ng new task-manager --routing=false --style=css
+cd task-manager
+
+ollama run llama3
+
+cd D:\AI-Task-Manager\backend
+venv\Scripts\Activate.ps1
+uvicorn app:app --reload --port 8000
+
+cd D:\AI-Task-Manager\frontend\task-manager
+ng serve
